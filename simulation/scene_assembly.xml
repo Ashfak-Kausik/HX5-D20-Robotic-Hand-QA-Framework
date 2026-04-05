@@ -77,7 +77,10 @@
 
     <!-- HAND MOUNT: fixed to world above the bolt plate -->
     <!-- Hand is mounted facing down, wrist at 0.95m height -->
-    <body name="hand_base" pos="0 0 0.95" euler="3.14159 0 0">
+    <body name="hand_base" pos="0 0 0.76" euler="3.14159 0 1.5708">
+      <joint name="hand_tx" type="slide" axis="1 0 0" range="-0.15 0.15" damping="500"/>
+      <joint name="hand_ty" type="slide" axis="0 1 0" range="-0.15 0.15" damping="500"/>
+      <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.15 0.05" damping="500"/>
       <!-- Wrist mount bracket -->
       <geom name="wrist_mount" type="box" size="0.04 0.04 0.03" rgba="0.2 0.2 0.5 1" mass="0.5"/>
       <!-- Base palm link (static, welded to mount) -->
@@ -219,6 +222,9 @@
     <position name="act_j18" joint="finger_r_joint18" kp="30" kv="5"/>
     <position name="act_j19" joint="finger_r_joint19" kp="30" kv="5"/>
     <position name="act_j20" joint="finger_r_joint20" kp="30" kv="5"/>
+    <position name="act_hand_tx" joint="hand_tx" kp="2000" kv="200"/>
+    <position name="act_hand_ty" joint="hand_ty" kp="2000" kv="200"/>
+    <position name="act_hand_tz" joint="hand_tz" kp="2000" kv="200"/>
     <position name="act_bolt1" joint="bolt1_joint" kp="50" kv="10"/>
     <position name="act_bolt2" joint="bolt2_joint" kp="50" kv="10"/>
     <position name="act_bolt3" joint="bolt3_joint" kp="50" kv="10"/>
