@@ -1,0 +1,149 @@
+<mujoco model="hx5_d20_right">
+  <compiler angle="radian" balanceinertia="true"/>
+
+  <asset>
+    <mesh name="hx5_d20_base_unit" content_type="model/stl" file="hx5_d20_base_unit.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_thumb_mcp" content_type="model/stl" file="hx5_d20_thumb_mcp.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_thumb_mcp2" content_type="model/stl" file="hx5_d20_thumb_mcp2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_thumb_ip" content_type="model/stl" file="hx5_d20_thumb_ip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_thumb_tip" content_type="model/stl" file="hx5_d20_thumb_tip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_finger_mcp" content_type="model/stl" file="hx5_d20_finger_mcp.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_finger_pip" content_type="model/stl" file="hx5_d20_finger_pip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_finger_dip" content_type="model/stl" file="hx5_d20_finger_dip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hx5_d20_finger_tip" content_type="model/stl" file="hx5_d20_finger_tip.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_base_unit"/>
+    <body name="finger_r_link1" pos="-0.0125 0.03493 0.04475">
+      <inertial pos="0.0238075 0.00131524 0.000460355" quat="-0.0390818 0.710447 -0.167055 0.682518" mass="0.0408685" diaginertia="9.68511e-06 9.63742e-06 2.64401e-06"/>
+      <joint name="finger_r_joint1" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+      <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_thumb_mcp"/>
+      <body name="finger_r_link2" pos="0.039 0 0">
+        <inertial pos="-0.000356679 0.0139993 0.000359207" quat="0.683782 0.609651 -0.178828 0.358872" mass="0.0117606" diaginertia="1.32233e-06 1.30391e-06 1.03421e-06"/>
+        <joint name="finger_r_joint2" pos="0 0 0" axis="0 0 1" range="-3.14 0" actuatorfrcrange="-1000 1000" damping="0.05"/>
+        <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_thumb_mcp2"/>
+        <body name="finger_r_link3" pos="0 0.028 0">
+          <inertial pos="-0.000101462 0.0113435 4.08055e-06" quat="0.489706 0.509394 -0.490285 0.510223" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+          <joint name="finger_r_joint3" pos="0 0 0" axis="1 0 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_thumb_ip"/>
+          <body name="finger_r_link4" pos="0 0.0355 0">
+            <inertial pos="6.6605e-05 0.0168245 0.000223985" quat="0.489485 0.506708 -0.51093 0.492547" mass="0.0438752" diaginertia="1.1354e-05 1.11607e-05 2.79709e-06"/>
+            <joint name="finger_r_joint4" pos="0 0 0" axis="1 0 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+            <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_thumb_tip"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="finger_r_link5" pos="-0.0015 0.03608 0.10275">
+      <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06"/>
+      <joint name="finger_r_joint5" pos="0 0 0" axis="1 0 0" range="-0.6 0.6" actuatorfrcrange="-1000 1000" damping="0.05"/>
+      <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_mcp"/>
+      <body name="finger_r_link6" pos="0.0165 0 0.0235">
+        <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+        <joint name="finger_r_joint6" pos="0 0 0" axis="0 1 0" range="0 2" actuatorfrcrange="-1000 1000" damping="0.05"/>
+        <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_pip"/>
+        <body name="finger_r_link7" pos="0 0 0.0355">
+          <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+          <joint name="finger_r_joint7" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_dip"/>
+          <body name="finger_r_link8" pos="0 0 0.0355">
+            <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06"/>
+            <joint name="finger_r_joint8" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+            <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_tip"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="finger_r_link9" pos="-0.0015 0.00908 0.11053">
+      <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06"/>
+      <joint name="finger_r_joint9" pos="0 0 0" axis="1 0 0" range="-0.6 0.6" actuatorfrcrange="-1000 1000" damping="0.05"/>
+      <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_mcp"/>
+      <body name="finger_r_link10" pos="0.0165 0 0.0235">
+        <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+        <joint name="finger_r_joint10" pos="0 0 0" axis="0 1 0" range="0 2" actuatorfrcrange="-1000 1000" damping="0.05"/>
+        <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_pip"/>
+        <body name="finger_r_link11" pos="0 0 0.0355">
+          <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+          <joint name="finger_r_joint11" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_dip"/>
+          <body name="finger_r_link12" pos="0 0 0.0355">
+            <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06"/>
+            <joint name="finger_r_joint12" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+            <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_tip"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="finger_r_link13" pos="-0.0015 -0.01792 0.10475">
+      <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06"/>
+      <joint name="finger_r_joint13" pos="0 0 0" axis="1 0 0" range="-0.6 0.6" actuatorfrcrange="-1000 1000" damping="0.05"/>
+      <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_mcp"/>
+      <body name="finger_r_link14" pos="0.0165 0 0.0235">
+        <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+        <joint name="finger_r_joint14" pos="0 0 0" axis="0 1 0" range="0 2" actuatorfrcrange="-1000 1000" damping="0.05"/>
+        <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_pip"/>
+        <body name="finger_r_link15" pos="0 0 0.0355">
+          <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+          <joint name="finger_r_joint15" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_dip"/>
+          <body name="finger_r_link16" pos="0 0 0.0355">
+            <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06"/>
+            <joint name="finger_r_joint16" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+            <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_tip"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="finger_r_link17" pos="-0.0015 -0.04492 0.08575">
+      <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06"/>
+      <joint name="finger_r_joint17" pos="0 0 0" axis="1 0 0" range="-0.6 0.6" actuatorfrcrange="-1000 1000" damping="0.05"/>
+      <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_mcp"/>
+      <body name="finger_r_link18" pos="0.0165 0 0.0235">
+        <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+        <joint name="finger_r_joint18" pos="0 0 0" axis="0 1 0" range="0 2" actuatorfrcrange="-1000 1000" damping="0.05"/>
+        <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_pip"/>
+        <body name="finger_r_link19" pos="0 0 0.0355">
+          <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06"/>
+          <joint name="finger_r_joint19" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_dip"/>
+          <body name="finger_r_link20" pos="0 0 0.0355">
+            <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06"/>
+            <joint name="finger_r_joint20" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000" damping="0.05"/>
+            <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_tip"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_j1"  joint="finger_r_joint1"  kp="20" kv="2"/>
+    <position name="act_j2"  joint="finger_r_joint2"  kp="20" kv="2"/>
+    <position name="act_j3"  joint="finger_r_joint3"  kp="20" kv="2"/>
+    <position name="act_j4"  joint="finger_r_joint4"  kp="20" kv="2"/>
+    <position name="act_j5"  joint="finger_r_joint5"  kp="20" kv="2"/>
+    <position name="act_j6"  joint="finger_r_joint6"  kp="20" kv="2"/>
+    <position name="act_j7"  joint="finger_r_joint7"  kp="20" kv="2"/>
+    <position name="act_j8"  joint="finger_r_joint8"  kp="20" kv="2"/>
+    <position name="act_j9"  joint="finger_r_joint9"  kp="20" kv="2"/>
+    <position name="act_j10" joint="finger_r_joint10" kp="20" kv="2"/>
+    <position name="act_j11" joint="finger_r_joint11" kp="20" kv="2"/>
+    <position name="act_j12" joint="finger_r_joint12" kp="20" kv="2"/>
+    <position name="act_j13" joint="finger_r_joint13" kp="20" kv="2"/>
+    <position name="act_j14" joint="finger_r_joint14" kp="20" kv="2"/>
+    <position name="act_j15" joint="finger_r_joint15" kp="20" kv="2"/>
+    <position name="act_j16" joint="finger_r_joint16" kp="20" kv="2"/>
+    <position name="act_j17" joint="finger_r_joint17" kp="20" kv="2"/>
+    <position name="act_j18" joint="finger_r_joint18" kp="20" kv="2"/>
+    <position name="act_j19" joint="finger_r_joint19" kp="20" kv="2"/>
+    <position name="act_j20" joint="finger_r_joint20" kp="20" kv="2"/>
+  </actuator>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <default>
+    <joint damping="1.0"/>
+  </default>
+
+</mujoco>
