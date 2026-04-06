@@ -12,9 +12,9 @@ This project is being developed as part of a research paper.
 
 The core research question this project addresses:
 
-> How can a 20-DoF dexterous robotic hand be simulated, controlled, and evaluated 
-> for precision assembly tasks such as bolt tightening and loosening — and what 
-> quality metrics meaningfully characterize its performance in such environments?
+> How can a 20-DoF dexterous robotic hand be simulated, controlled, and evaluated? 
+> for precision assembly tasks such as bolt tightening and loosening.
+> and what quality metrics meaningfully characterize its performance in such environments?
 
 The ROBOTIS HX5-D20 hand serves as the experimental platform. The scientific 
 contribution is the simulation architecture, task definition, control pipeline, 
@@ -29,41 +29,7 @@ This repository builds upon the official ROBOTIS Hand ROS 2 packages:
 - **Original ROS 2 Packages:** [ROBOTIS-GIT/robotis_hand](https://github.com/ROBOTIS-GIT/robotis_hand) by ROBOTIS Co., Ltd.
 - **MuJoCo Menagerie:** [ROBOTIS-GIT/robotis_mujoco_menagerie](https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie) by ROBOTIS Co., Ltd.
 
-These are used as simulation infrastructure in the same way research papers 
-cite Gazebo, MoveIt2, or Isaac Sim as tools — not as contributions.
-
----
-
-## Repository Structure
-
-HX5-D20-Robotic-Hand-QA-Framework/
-│
-├── robotis_hand/                    # Meta-package
-├── robotis_hand_description/        # URDF/xacro definitions, STL meshes, launch files
-│   ├── urdf/                        # Xacro files (rev1 + rev2, left + right variants)
-│   ├── meshes/                      # STL mesh files for all finger/palm links
-│   ├── gazebo/                      # Gazebo-specific xacro extensions
-│   ├── ros2_control/                # ros2_control hardware interface xacros
-│   └── launch/                      # ROS 2 launch files
-├── robotis_hand_bringup/            # Launch files to bring up the full hand stack
-├── robotis_hand_moveit_config/      # MoveIt2 config: planning groups, kinematics solver
-├── docker/                          # Docker image for reproducible environment
-├── .github/workflows/               # CI/CD
-│
-├── simulation/                      # MuJoCo scene files and simulation scripts
-│   ├── hx5_d20_right.xml            # MuJoCo model converted from URDF
-│   ├── scene_stable.xml             # Stable base scene with actuators (Phase 1)
-│   └── scene_assembly.xml           # Assembly task scene: table, bolts (Phase 2+)
-│
-├── scripts/                         # Python control and data collection scripts
-│   └── (Phase 2+)
-│
-├── data/                            # Collected simulation data, logs
-│   └── (Phase 3+)
-│
-└── docs/                            # Research documentation
-├── PHASE1.md
-└── PHASE2.md (coming)
+These are used as simulation infrastructure in the same way research papers:
 
 ---
 
@@ -146,15 +112,3 @@ DISPLAY=:0 python3 -m mujoco.viewer --mjcf=simulation/scene_stable.xml
 | 3 | Control policy: tightening and loosening sequence scripting | ⏳ Planned |
 | 4 | Data collection: torque, time, accuracy, repeatability metrics | ⏳ Planned |
 | 5 | Analysis and paper writing | ⏳ Planned |
-
----
-
-## Conference Target
-
-**QUATIC 2026**
-- Full name: 19th International Conference on the Quality of Information and Communications Technology
-- Venue: Genova, Italy
-- Dates: September 9–11, 2026
-- Submission deadline: April 29, 2026
-- Publisher: Springer LNCS
-- Target track: Quality in the Age of AI / Verification, Validation and Testing
