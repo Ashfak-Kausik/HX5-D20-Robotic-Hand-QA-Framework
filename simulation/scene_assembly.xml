@@ -30,7 +30,7 @@
     <light pos="0.5 0.5 1.5" dir="-0.5 -0.5 -1" diffuse="0.4 0.4 0.4"/>
 
     <!-- FLOOR -->
-    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.3 0.3 0.3 1" friction="1 0.005 0.0001"/>
+    <geom name="floor" type="plane" size="2 2 0.1" pos="0 0 0" rgba="0.3 0.3 0.3 1" friction="1 0.005 0.0001"/>
 
     <!-- TABLE -->
     <body name="table" pos="0 0 0">
@@ -77,10 +77,10 @@
 
     <!-- HAND MOUNT: fixed to world above the bolt plate -->
     <!-- Hand is mounted facing down, wrist at 0.95m height -->
-    <body name="hand_base" pos="0 0 0.76" euler="3.14159 0 1.5708">
+    <body name="hand_base" pos="0 0 0.76" euler="3.14159 1.5708 3.14159">
       <joint name="hand_tx" type="slide" axis="1 0 0" range="-0.15 0.15" damping="500"/>
       <joint name="hand_ty" type="slide" axis="0 1 0" range="-0.15 0.15" damping="500"/>
-      <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.15 0.05" damping="500"/>
+      <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.25 0.05" damping="500"/>
       <!-- Wrist mount bracket -->
       <geom name="wrist_mount" type="box" size="0.04 0.04 0.03" rgba="0.2 0.2 0.5 1" mass="0.5"/>
       <!-- Base palm link (static, welded to mount) -->
