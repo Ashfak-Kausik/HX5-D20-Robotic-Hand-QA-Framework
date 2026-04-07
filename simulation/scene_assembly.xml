@@ -80,7 +80,7 @@
     <body name="hand_base" pos="0 0 0.76" euler="3.14159 1.5708 3.14159">
       <joint name="hand_tx" type="slide" axis="1 0 0" range="-0.15 0.15" damping="500"/>
       <joint name="hand_ty" type="slide" axis="0 1 0" range="-0.15 0.15" damping="500"/>
-      <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.25 0.05" damping="500"/>
+      <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.15 0.05" damping="500"/>
       <!-- Wrist mount bracket -->
       <geom name="wrist_mount" type="box" size="0.04 0.04 0.03" rgba="0.2 0.2 0.5 1" mass="0.5"/>
       <!-- Base palm link (static, welded to mount) -->
@@ -103,6 +103,7 @@
               <inertial pos="6.6605e-05 0.0168245 0.000223985" quat="0.489485 0.506708 -0.51093 0.492547" mass="0.0438752" diaginertia="1.1354e-05 1.11607e-05 2.79709e-06"/>
               <joint name="finger_r_joint4" pos="0 0 0" axis="1 0 0" range="0 1.57" actuatorfrcrange="-1000 1000"/>
               <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_thumb_tip"/>
+              <site name="thumb_tip_site" pos="0 0.02 0" size="0.005" rgba="1 0 0 1"/>
             </body>
           </body>
         </body>
@@ -125,6 +126,7 @@
               <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06"/>
               <joint name="finger_r_joint8" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="-1000 1000"/>
               <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="hx5_d20_finger_tip"/>
+              <site name="index_tip_site" pos="0 0 0.02" size="0.005" rgba="0 1 0 1"/>
             </body>
           </body>
         </body>
