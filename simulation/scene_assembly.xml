@@ -76,8 +76,8 @@
     </body>
 
     <!-- HAND MOUNT: fixed to world above the bolt plate -->
-    <!-- Hand is mounted facing down, wrist at 0.95m height -->
-    <body name="hand_base" pos="0 0 0.76" euler="3.14159 1.5708 3.14159">
+    <!-- Hand is mounted facing down, wrist at 0.70m height -->
+    <body name="hand_base" pos="0 0 0.70" euler="3.14159 1.5708 3.14159">
       <joint name="hand_tx" type="slide" axis="1 0 0" range="-0.15 0.15" damping="500"/>
       <joint name="hand_ty" type="slide" axis="0 1 0" range="-0.15 0.15" damping="500"/>
       <joint name="hand_tz" type="slide" axis="0 0 1" range="-0.15 0.05" damping="500"/>
